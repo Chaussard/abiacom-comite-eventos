@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abiacom - Comitê de Eventos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1a5c2a;
+        }
+
+        .logo-text span {
+            color: #f5c518;
+        }
+
+        .logo-subtitle {
+            font-size: 0.55rem;
+            color: #666;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #1a5c2a;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a5c2a 0%, #0d3d1a 100%);
+            padding: 60px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 450px;
+        }
+
+        .hero-content {
+            flex: 1;
+            color: #fff;
+        }
+
+        .hero-label {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: #f5c518;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero-title .highlight {
+            color: #f5c518;
+        }
+
+        .hero-description {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            opacity: 0.9;
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        .hero-metrics {
+            display: flex;
+            gap: 40px;
+            align-items: flex-end;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+        }
+
+        .metric-label {
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            color: #f5c518;
+            font-weight: 700;
+        }
+
+        .metric-new {
+            color: #f5c518;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        /* Chart Section */
+        .hero-chart {
+            flex: 0.8;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .chart-title {
+            color: #fff;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .chart-bar-label {
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            min-width: 120px;
+            text-align: right;
+        }
+
+        .chart-bar-track {
+            flex: 1;
+            height: 28px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .chart-bar-fill.yellow {
+            background: #f5c518;
+        }
+
+        .chart-bar-fill.green {
+            background: #2d7a3f;
+        }
+
+        /* Premissas Section */
+        .premissas {
+            padding: 60px 40px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #1a5c2a;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 4px;
+            background: #f5c518;
+            margin: 0 auto 20px;
+            border-radius: 2px;
+        }
+
+        .section-description {
+            font-size: 0.95rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card:nth-child(3) {
+            background: #e8f5e9;
+            border-color: #c8e6c9;
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a5c2a;
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Agenda Section */
+        .agenda {
+            padding: 60px 40px;
+            background: #f5f5f5;
+        }
+
+        .agenda .section-title {
+            text-align: center;
+        }
+
+        .agenda .section-subtitle {
+            text-align: center;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #f5c518;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .agenda-month {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .month-header {
+            background: linear-gradient(135deg, #1a5c2a, #0d3d1a);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .month-name {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .month-theme {
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .event-item {
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1a5c2a;
+            min-width: 100px;
+        }
+
+        .event-details {
+            flex: 1;
+        }
+
+        .event-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .badge-reuniao {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .badge-presencial {
+            background: #1a5c2a;
+            color: #fff;
+        }
+
+        .badge-online {
+            background: #1a5c2a;
+            color: #fff;
+        }
+
+        .badge-semana {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .event-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .event-desc {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a5c2a 0%, #0d3d1a 100%);
+            padding: 50px 40px 30px;
+            color: #fff;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto 30px;
+        }
+
+        .footer-brand .logo-text {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand .logo-text span {
+            color: #f5c518;
+        }
+
+        .footer-brand p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-links h4 {
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            color: #f5c518;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-contact h4 {
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            color: #f5c518;
+            margin-bottom: 15px;
+        }
+
+        .footer-contact p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-icon:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                padding: 40px 20px;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                gap: 15px;
+            }
+
+            .nav a {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+                <polygon points="20,2 38,20 20,38 2,20" fill="#1a5c2a"/>
+                <polygon points="20,8 32,20 20,32 8,20" fill="#f5c518"/>
+            </svg>
+            <div>
+                <div class="logo-text">ab<span>ia</span>com</div>
+                <div class="logo-subtitle">Associação Brasileira de Inteligência Artificial e E-Commerce</div>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="#dashboard">DASHBOARD</a>
+            <a href="#objetivos">NOVOS OBJETIVOS</a>
+            <a href="#agenda">AGENDA DE EVENTOS</a>
+        </nav>
+    </header>
+
+    <!-- Hero / Dashboard -->
+    <section class="hero" id="dashboard">
+        <div class="hero-content">
+            <div class="hero-label">COMITÊ DE EVENTOS</div>
+            <h1 class="hero-title">CONEXÕES<br><span class="highlight">ESTRATÉGICAS.</span></h1>
+            <p class="hero-description">Transição de modelo: Focados em qualidade sobre quantidade, reformulamos as nossas premissas para entregar eventos mais impactantes, novos formatos de áudio e um robusto banco de conteúdos.</p>
+            <div class="hero-metrics">
+                <div class="metric">
+                    <div class="metric-number">03</div>
+                    <div class="metric-label">EVENTOS ON-LINE</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-number">02</div>
+                    <div class="metric-label">EVENTOS PRESENCIAIS</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-number" style="font-size: 2rem;">Podcast</div>
+                    <div class="metric-new">NOVO FORMATO</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-chart">
+            <div class="chart-title">DISTRIBUIÇÃO DOS NOVOS OBJETIVOS</div>
+            <div class="chart-bar">
+                <span class="chart-bar-label">Eventos On-line</span>
+                <div class="chart-bar-track">
+                    <div class="chart-bar-fill yellow" style="width: 90%;"></div>
+                </div>
+            </div>
+            <div class="chart-bar">
+                <span class="chart-bar-label">Eventos Presenciais</span>
+                <div class="chart-bar-track">
+                    <div class="chart-bar-fill yellow" style="width: 75%;"></div>
+                </div>
+            </div>
+            <div class="chart-bar">
+                <span class="chart-bar-label">Projeto Podcast</span>
+                <div class="chart-bar-track">
+                    <div class="chart-bar-fill green" style="width: 30%;"></div>
+                </div>
+            </div>
+            <div class="chart-bar">
+                <span class="chart-bar-label">Banco de Conteúdos</span>
+                <div class="chart-bar-track">
+                    <div class="chart-bar-fill green" style="width: 50%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premissas e Novos Objetivos -->
+    <section class="premissas" id="objetivos">
+        <h2 class="section-title">PREMISSAS E NOVOS OBJETIVOS</h2>
+        <div class="section-divider"></div>
+        <p class="section-description">O comitê reestruturou as metas anteriores para um modelo mais ágil e focado na produção de conteúdos de alto impacto para o ecossistema digital.</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🖥️</div>
+                <h3 class="card-title">3 Eventos On-line</h3>
+                <p class="card-text">Foco em webinars técnicos sobre regulação, IA e estratégias sazonais como a Black Friday.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3 class="card-title">2 Eventos Presenciais</h3>
+                <p class="card-text">Encontros de alto nível para networking, em parceria com a Posthaus e Agência Titânio.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎙️</div>
+                <h3 class="card-title">Podcast Abiacom</h3>
+                <p class="card-text">Estudo e desenvolvimento de um canal de áudio próprio para debates sobre inovação.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📁</div>
+                <h3 class="card-title">Banco de Conteúdo</h3>
+                <p class="card-text">Criação de um repositório centralizado no site oficial com materiais e painéis gerados no ano.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agenda do Comitê -->
+    <section class="agenda" id="agenda">
+        <h2 class="section-title">AGENDAS DO COMITÊ</h2>
+        <p class="section-subtitle">RITOS DE PLANEAMENTO E EVENTOS CONFIRMADOS</p>
+
+        <!-- Abril -->
+        <div class="agenda-month">
+            <div class="month-header">
+                <span class="month-name">ABRIL</span>
+                <span class="month-theme">FECHO DE AGENDAS</span>
+            </div>
+            <div class="event-item">
+                <span class="event-date">27 A 30 ABR</span>
+                <div class="event-details">
+                    <span class="event-badge badge-reuniao">REUNIÃO DE COMITÊ</span>
+                    <h4 class="event-name">Reunião Oficial do Comitê de Eventos</h4>
+                    <p class="event-desc">Alinhamento final sobre a viabilização das parcerias e do calendário de eventos do ano.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maio -->
+        <div class="agenda-month">
+            <div class="month-header">
+                <span class="month-name">MAIO</span>
+                <span class="month-theme">PLANEAMENTO DE CONTEÚDO</span>
+            </div>
+            <div class="event-item">
+                <span class="event-date">18 A 22 MAI</span>
+                <div class="event-details">
+                    <span class="event-badge badge-semana">SEMANA DO DIA 19</span>
+                    <h4 class="event-name">Aprofundamento dos Temas</h4>
+                    <p class="event-desc">Semana dedicada à reunião do comitê para detalhar os conteúdos, convidados e painéis dos eventos agendados.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Junho -->
+        <div class="agenda-month">
+            <div class="month-header">
+                <span class="month-name">JUNHO</span>
+                <span class="month-theme">PRESENCIAL & TRIBUTÁRIO</span>
+            </div>
+            <div class="event-item">
+                <span class="event-date">17 JUN</span>
+                <div class="event-details">
+                    <span class="event-badge badge-presencial">EVENTO PRESENCIAL</span>
+                    <h4 class="event-name">Posthaus Conecta (Parceria Grupo Posthaus)</h4>
+                    <p class="event-desc">Tema a definir. O primeiro grande encontro presencial da agenda, focado em networking e imersão em e-commerce.</p>
+                </div>
+            </div>
+            <div class="event-item">
+                <span class="event-date">25 JUN</span>
+                <div class="event-details">
+                    <span class="event-badge badge-online">EVENTO ON-LINE</span>
+                    <h4 class="event-name">Novo Código Tributário e suas implicações no meio digital</h4>
+                    <p class="event-desc">Webinar técnico para preparar o setor perante as mudanças fiscais.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agosto -->
+        <div class="agenda-month">
+            <div class="month-header">
+                <span class="month-name">AGOSTO</span>
+                <span class="month-theme">TECNOLOGIA & INOVAÇÃO</span>
+            </div>
+            <div class="event-item">
+                <span class="event-date">12 AGO</span>
+                <div class="event-details">
+                    <span class="event-badge badge-online">EVENTO ON-LINE</span>
+                    <h4 class="event-name">Aplicações da IA no E-commerce</h4>
+                    <p class="event-desc">Painel dedicado à inteligência artificial como vetor de automação, vendas e produtividade.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Setembro -->
+        <div class="agenda-month">
+            <div class="month-header">
+                <span class="month-name">SETEMBRO</span>
+                <span class="month-theme">ESTRATÉGIA VAREJO</span>
+            </div>
+            <div class="event-item">
+                <span class="event-date">A DEFINIR</span>
+                <div class="event-details">
+                    <span class="event-badge badge-presencial">EVENTO PRESENCIAL</span>
+                    <h4 class="event-name">Agência Titânio (São Paulo)</h4>
+                    <p class="event-desc">Tema a definir. Encontro presencial imersivo focado no ecossistema comercial paulista.</p>
+                </div>
+            </div>
+            <div class="event-item">
+                <span class="event-date">23 SET</span>
+                <div class="event-details">
+                    <span class="event-badge badge-online">EVENTO ON-LINE</span>
+                    <h4 class="event-name">Melhores estratégias para a Black Friday</h4>
+                    <p class="event-desc">Sessão tática indispensável para a preparação operacional do evento mais importante do ano.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-text" style="font-size: 1.5rem; margin-bottom: 15px;">ab<span>ia</span>com</div>
+                <p>Comitê de Eventos. Focados em criar ambientes de troca, inovação e desenvolvimento para o e-commerce brasileiro.</p>
+            </div>
+            <div class="footer-links">
+                <h4>ACESSOS RÁPIDOS</h4>
+                <a href="#">Banco de Conteúdos</a>
+                <a href="#">Inscrição em Eventos</a>
+                <a href="#">Associe-se à Abiacom</a>
+            </div>
+            <div class="footer-contact">
+                <h4>CONTATO DO COMITÊ</h4>
+                <p>eventos@abiacom.org.br</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">LI</a>
+                    <a href="#" class="social-icon">IG</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 ABIACOM - TODOS OS DIREITOS RESERVADOS.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
